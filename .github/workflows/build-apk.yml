@@ -1,3 +1,4 @@
+
 name: Build Official KINGX3SM HOSTING APK
 
 on:
@@ -26,9 +27,11 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build KINGX3SM HOSTING APK
+      - name: Fix Kotlin BOM & Build KINGX3SM APK
         working-directory: android-src
-        run: gradle assembleDebug --stacktrace
+        run: |
+          sed -i 's/dependencies {/dependencies {\n    implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.22"))/' app/build.gradle
+          gradle assembleDebug
 
       - name: Rename Official APK
         run: cp android-src/app/build/outputs/apk/debug/app-debug.apk KINGX3SM-HOSTING.apk
