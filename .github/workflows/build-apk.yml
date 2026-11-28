@@ -28,10 +28,10 @@ jobs:
 
       - name: Build KINGX3SM HOSTING APK
         working-directory: android-src
-        run: gradle assembleRelease
+        run: gradle assembleDebug --stacktrace
 
       - name: Rename Official APK
-        run: cp android-src/app/build/outputs/apk/release/app-release.apk KINGX3SM-HOSTING.apk
+        run: cp android-src/app/build/outputs/apk/debug/app-debug.apk KINGX3SM-HOSTING.apk
 
       - name: Upload KINGX3SM-HOSTING.apk
         uses: actions/upload-artifact@v4
