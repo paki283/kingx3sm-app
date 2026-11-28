@@ -1,10 +1,12 @@
-
 name: Build Official KINGX3SM HOSTING APK
 
 on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -34,10 +36,14 @@ jobs:
           gradle assembleDebug
 
       - name: Rename Official APK
-        run: cp android-src/app/build/outputs/apk/debug/app-debug.apk KINGX3SM-HOSTING.apk
+        run: cp android-src/app/build/outputs/apk/debug/app-release.apk KINGX3SM-HOSTING.apk 2>/dev/null || cp android-src/app/build/outputs/apk/debug/app-debug.apk KINGX3SM-HOSTING.apk
 
-      - name: Upload KINGX3SM-HOSTING.apk
-        uses: actions/upload-artifact@v4
-        with:
-          name: KINGX3SM-HOSTING-APK
-          path: KINGX3SM-HOSTING.apk
+      - name: Publish Direct APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete v1.0 --yes 2>/dev/null || true
+          git push origin :refs/tags/v1.0 2>/dev/null || true
+          gh release create v1.0 KINGX3SM-HOSTING.apk \
+            --title "KINGX3SM HOSTING v1.0 Official APK" \
+            --notes "Official Android App for KINGX3SM HOSTING (https://hafi.run.place)"
